@@ -1,0 +1,59 @@
+﻿@page "/Edit/{id:int}"
+<PageTitle>Edit</PageTitle>
+<h3>EditStudent</h3>
+
+@if (Student != null)
+{
+               <EditForm Model="Student" OnValidSubmit="Edit"
+              class="p-4 border rounded shadow-sm bg-white">
+
+        
+
+       
+
+        <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+                First Name
+            </label>
+
+            <InputText class="form-control"
+                       @bind-Value="Student.st_Fname" />
+
+           
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+                Last Name
+            </label>
+
+            <InputText class="form-control"
+                       @bind-Value="Student.st_Lname" />
+
+            
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+                Age
+            </label>
+
+            <InputNumber class="form-control"
+                         @bind-Value="Student.st_Age" />
+
+            
+
+        </div>
+
+        <button class="btn btn-primary px-4"
+                type="submit">
+            Save
+        </button>
+
+    </EditForm>
+}

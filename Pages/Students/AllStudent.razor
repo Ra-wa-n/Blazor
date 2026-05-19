@@ -1,0 +1,64 @@
+﻿@page "/student"
+
+<PageTitle>All Students</PageTitle>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">Students</h2>
+
+        
+    </div>
+
+    @if (students != null && students.Any())
+    {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+            @foreach (var item in students)
+            {
+                        <div class="col">
+
+                            <div class="card border-0 shadow-lg h-100 rounded-4">
+
+                                <div class="card-body text-center p-4">
+
+                                   
+
+                                    <h4 class="fw-bold mb-1">
+                                @item.st_Fname @item.st_Lname
+                                    </h4>
+
+                                    <p class="text-muted mb-3">
+                                        Student ID: @item.St_Id
+                                    </p>
+
+                                    <span class="badge bg-success fs-6 px-3 py-2">
+                                        Age: @item.st_Age
+                                    </span>
+
+                                </div>
+
+                                <div class="card-footer bg-white border-0 text-center pb-4">
+
+                                    <a href="/Edit/@item.St_Id"
+                                       class="btn btn-outline-primary rounded-pill px-4">
+                                        Edit
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+            }
+
+            </div>
+    }
+    else
+    {
+            <div class="alert alert-info text-center shadow-sm">
+                No Students Found
+            </div>
+    }
+
+</div>
